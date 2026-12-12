@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Vane ♥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Caveat:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fbf6ef; --ink:#3a2a2a; --soft:#8a6f6a; --rose:#c94f6d; --rose-2:#f3c6cf; --gold:#c9a25a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  body.locked{overflow:hidden}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15}
+  .hand{font-family:Caveat,cursive}
+
+  /* ---------- Portada (sobre) ---------- */
+  #cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;
+    background:radial-gradient(circle at 50% 40%,#fff4f0 0%,#f6dcd8 60%,#eec4c4 100%);transition:opacity .9s ease,visibility .9s}
+  #cover.gone{opacity:0;visibility:hidden}
+  .envelope{position:relative;width:min(340px,82vw);aspect-ratio:3/2;background:#e8b4b8;border-radius:6px;
+    box-shadow:0 20px 50px rgba(120,40,60,.25);cursor:pointer;transition:transform .3s}
+  .envelope:hover{transform:translateY(-4px) rotate(-1deg)}
+  .envelope::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.5%,#dda1a7 50%) left/50% 100% no-repeat,
+    linear-gradient(to top left,transparent 49.5%,#dda1a7 50%) right/50% 100% no-repeat;border-radius:6px}
+  .flap{position:absolute;top:0;left:0;right:0;height:60%;background:#d9959c;clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top;transition:transform .7s ease;z-index:2;border-radius:6px 6px 0 0}
+  .envelope.open .flap{transform:rotateX(180deg)}
+  .seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:3;width:58px;height:58px;border-radius:50%;
+    background:var(--rose);display:grid;place-items:center;color:#fff;font-size:26px;box-shadow:0 4px 10px rgba(0,0,0,.2);transition:opacity .4s}
+  .envelope.open .seal{opacity:0}
+  .cover-text{position:absolute;bottom:-90px;left:0;right:0;text-align:center}
+  .cover-text .hand{font-size:2.3rem;color:var(--rose)}
+  .cover-text small{color:var(--soft);letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
+
+  /* ---------- Hero ---------- */
+  header{min-height:100vh;display:grid;place-items:center;text-align:center;padding:4rem 1.5rem;position:relative}
+  header .kicker{font-size:1.9rem;color:var(--rose)}
+  header h1{font-size:clamp(3rem,10vw,6.5rem);margin:.2em 0 .3em}
+  header h1 em{font-style:italic;color:var(--rose)}
+  header p{max-width:36rem;margin:0 auto;color:var(--soft);font-size:1.1rem}
+  .scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:var(--soft);font-size:.85rem;animation:bob 2s infinite}
+  @keyframes bob{50%{transform:translate(-50%,6px)}}
+
+  /* ---------- Carta ---------- */
+  .letter{max-width:40rem;margin:0 auto 6rem;padding:3rem 2.5rem;background:#fff;border-radius:4px;position:relative;
+    box-shadow:0 1px 0 #eee,0 18px 40px rgba(90,50,40,.08);
+    background-image:repeating-linear-gradient(transparent 0 33px,#f1e4e0 33px 34px)}
+  .letter p{font-family:Caveat,cursive;font-size:1.65rem;line-height:34px;margin-bottom:34px}
+  .letter .sign{text-align:right;color:var(--rose)}
+
+  /* ---------- Álbum ---------- */
+  .section-title{text-align:center;margin:0 auto 3rem;padding:0 1.5rem}
+  .section-title h2{font-size:clamp(2rem,5vw,3rem)}
+  .section-title p{color:var(--soft)}
+  .year{max-width:1200px;margin:0 auto 5rem;padding:0 1.25rem}
+  .year-label{display:flex;align-items:center;gap:1rem;margin-bottom:2rem}
+  .year-label h3{font-size:2.4rem;color:var(--rose)}
+  .year-label::after{content:"";flex:1;height:1px;background:var(--rose-2)}
+  .grid{columns:3 260px;column-gap:1.6rem}
+  .polaroid{break-inside:avoid;margin-bottom:1.8rem;background:#fff;padding:12px 12px 14px;border-radius:2px;cursor:zoom-in;
+    box-shadow:0 2px 4px rgba(0,0,0,.06),0 12px 28px rgba(90,50,40,.10);transform:rotate(var(--r,0deg));
+    transition:transform .35s ease,box-shadow .35s;opacity:0;translate:0 30px}
+  .polaroid.in{opacity:1;translate:0 0;transition:transform .35s ease,box-shadow .35s,opacity .8s ease,translate .8s ease}
+  .polaroid:hover{transform:rotate(0) scale(1.03);box-shadow:0 20px 40px rgba(90,50,40,.18);z-index:2;position:relative}
+  .polaroid img{width:100%;height:auto;display:block;background:#f3ece6}
+  .polaroid figcaption{padding-top:10px;text-align:center}
+  .polaroid .cap{font-family:Caveat,cursive;font-size:1.45rem;line-height:1.2}
+  .polaroid .date{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+
+  /* ---------- Final: recibo ---------- */
+  #final{min-height:100vh;display:grid;place-items:center;padding:5rem 1.5rem;
+    background:linear-gradient(180deg,var(--paper),#f8e3e3)}
+  .receipt{width:min(420px,100%);background:#fff;padding:2.2rem 2rem 2.6rem;position:relative;font-family:"Courier New",monospace;
+    box-shadow:0 24px 50px rgba(90,40,50,.15);
+    -webkit-mask:radial-gradient(circle 8px at 50% 100%,transparent 98%,#000) 0 0/20px 100% repeat-x;
+            mask:radial-gradient(circle 8px at 50% 100%,transparent 98%,#000) 0 0/20px 100% repeat-x}
+  .receipt h3{font-family:Courier New,monospace;text-align:center;font-size:1.1rem;letter-spacing:.15em}
+  .receipt .sub{text-align:center;font-size:.8rem;color:#777;margin-bottom:1.4rem}
+  .row{display:flex;justify-content:space-between;font-size:.92rem;padding:.35rem 0;border-bottom:1px dashed #ddd}
+  .row.total{font-weight:bold;font-size:1.1rem;border-bottom:none;padding-top:1rem}
+  .stamp{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-14deg) scale(3);opacity:0;
+    border:4px solid var(--rose);color:var(--rose);padding:.3rem 1.1rem;font-family:Fraunces,serif;font-weight:600;font-size:2.4rem;
+    letter-spacing:.12em;border-radius:6px;transition:all .45s cubic-bezier(.2,1.6,.4,1);mix-blend-mode:multiply;pointer-events:none}
+  .stamp.on{opacity:.9;transform:translate(-50%,-50%) rotate(-14deg) scale(1)}
+  .thanks{text-align:center;margin-top:2.8rem;max-width:34rem;opacity:0;transform:translateY(20px);transition:all 1s ease .6s}
+  .thanks.on{opacity:1;transform:none}
+  .thanks h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:.6rem}
+  .thanks p{color:var(--soft);font-size:1.08rem}
+  .thanks .hand{font-size:2rem;color:var(--rose);margin-top:1rem}
+  .btn{margin-top:1.8rem;background:var(--rose);color:#fff;border:0;padding:.85rem 1.8rem;border-radius:99px;font:500 1rem Inter,sans-serif;
+    cursor:pointer;box-shadow:0 8px 20px rgba(201,79,109,.35);transition:transform .2s}
+  .btn:hover{transform:translateY(-2px)}
+  footer{text-align:center;padding:2rem;color:var(--soft);font-size:.85rem;background:#f8e3e3}
+
+  /* ---------- Lightbox ---------- */
+  #lb{position:fixed;inset:0;background:rgba(25,15,18,.94);z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column}
+  #lb.show{display:flex}
+  #lb img{max-width:92vw;max-height:80vh;border-radius:3px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  #lb .lb-cap{color:#fff;margin-top:1rem;text-align:center}
+  #lb .lb-cap .hand{font-size:1.8rem}
+  #lb .lb-cap small{display:block;opacity:.6;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+  #lb button{position:absolute;background:rgba(255,255,255,.1);border:0;color:#fff;width:52px;height:52px;border-radius:50%;font-size:1.6rem;cursor:pointer}
+  #lb button:hover{background:rgba(255,255,255,.22)}
+  #lb .prev{left:2vw;top:50%} #lb .next{right:2vw;top:50%} #lb .close{top:2vh;right:2vw}
+
+  /* ---------- Botón de música ---------- */
+  #music{position:fixed;right:18px;bottom:18px;z-index:55;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;
+    background:#fff;color:var(--rose);font-size:22px;box-shadow:0 8px 22px rgba(120,40,60,.22);display:none;place-items:center;transition:transform .2s}
+  #music.ready{display:grid}
+  #music:hover{transform:scale(1.08)}
+  #music.playing{animation:pulse 1.6s ease-in-out infinite}
+  #music.playing::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--rose-2);animation:ring 1.6s ease-out infinite}
+  @keyframes pulse{50%{transform:scale(1.06)}}
+  @keyframes ring{from{opacity:1;transform:scale(.9)}to{opacity:0;transform:scale(1.35)}}
+
+  /* corazones flotantes */
+  .heart{position:fixed;bottom:-40px;z-index:70;pointer-events:none;animation:rise linear forwards;font-size:24px}
+  @keyframes rise{to{transform:translateY(-115vh) rotate(var(--rot));opacity:0}}
+
+  @media (max-width:600px){
+    .letter{padding:2rem 1.4rem}.letter p{font-size:1.45rem}
+    #lb .prev,#lb .next{top:auto;bottom:3vh}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.polaroid{opacity:1;translate:0 0}}
+</style>
+</head>
+<body class="locked">
+
+<!-- Portada -->
+<div id="cover">
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir la sorpresa">
+    <div class="flap"></div>
+    <div class="seal">♥</div>
+    <div class="cover-text">
+      <div class="hand">Para Vane</div>
+      <small>toca para abrir</small>
+    </div>
+  </div>
+</div>
+
+<!-- Hero -->
+<header>
+  <div>
+    <div class="kicker hand">una pequeña sorpresa…</div>
+    <h1>Para ti, <em>Vane</em></h1>
+    <p>Un álbum con nuestros momentos, y una buena noticia</p>
+  </div>
+  <div class="scroll-hint">desliza ↓</div>
+</header>
+
+<!-- Carta (edita este texto con tus propias palabras) -->
+<section class="letter">
+  <p>Mi amor,</p>
+  <p>Cuando necesité ayuda con el carro, tú confiaste en mí sin pensarlo dos veces. No fue solo dinero: fue tu fe en mí, en nosotros.</p>
+  <p>Cada vez que manejo me acuerdo de que ese carro existe gracias a ti. Y hoy quiero contarte algo especial… pero primero, un paseo por nuestros recuerdos.</p>
+  <p class="sign">— Te amo</p>
+</section>
+
+<!-- Álbum -->
+<div class="section-title">
+  <h2>Nuestros momentos</h2>
+  <p>Toca cualquier foto para verla en grande</p>
+</div>
+<main id="album"></main>
+
+<!-- Final -->
+<section id="final">
+  <div style="display:flex;flex-direction:column;align-items:center">
+    <div class="receipt" id="receipt">
+      <h3>RECIBO DE PAGO</h3>
+      <div class="sub">Banco del Amor de Vane · Sucursal Corazón</div>
+      <div class="row"><span>Concepto</span><span>Préstamo del carro</span></div>
+      <div class="row"><span>Prestamista</span><span>Vane ♥</span></div>
+      <div class="row"><span>Intereses</span><span>besos y abrazos y un poquito mas...</span></div>
+      <div class="row"><span>Fecha</span><span id="today"></span></div>
+      <div class="row total"><span>SALDO PENDIENTE</span><span>$0</span></div>
+      <div class="stamp" id="stamp">PAGADO</div>
+    </div>
+    <button class="btn" id="payBtn">Ver el estado de mi deuda</button>
+    <div class="thanks" id="thanks">
+      <h2>👫🚗🎉</h2>
+      <p>Gracias por prestarme cuando más lo necesitaba, por tu paciencia y por creer en mí. La deuda de dinero queda saldada…
+         pero lo que te debo en amor, eso no se termina de pagar nunca.</p>
+      <div class="hand">Gracias, mi amor. Ti amo.</div>
+    </div>
+  </div>
+</section>
+
+<footer>Hecho con ♥ para Vane</footer>
+
+<!-- Música de fondo: pon tu canción en musica/cancion.m4a -->
+<audio id="song" src="musica/cancion.m4a" loop preload="auto"></audio>
+<button id="music" aria-label="Pausar o reproducir la música">♫</button>
+
+<!-- Lightbox -->
+<div id="lb" aria-modal="true" role="dialog">
+  <button class="close" aria-label="Cerrar">✕</button>
+  <button class="prev" aria-label="Anterior">‹</button>
+  <img alt="">
+  <div class="lb-cap"><div class="hand"></div><small></small></div>
+  <button class="next" aria-label="Siguiente">›</button>
+</div>
+
+<script>
+/* =========================================================
+   FOTOS: escribe un texto corto en "cap" para cada foto.
+   Si lo dejas vacío, solo se mostrará la fecha.
+   ========================================================= */
+const PHOTOS = [
+  {file:"01.jpg", date:"2024-06-09", cap:"Donde todo empezó"},
+  {file:"02.jpg", date:"2024-03-22", cap:""},
+  {file:"03.jpg", date:"2024-03-22", cap:""},
+  {file:"04.jpg", date:"2024-03-30", cap:""},
+  {file:"05.jpg", date:"2024-04-05", cap:""},
+  {file:"06.jpg", date:"2025-11-01", cap:""},
+  {file:"07.jpg", date:"2026-01-16", cap:""},
+  {file:"08.jpg", date:"2026-05-23", cap:""},
+  {file:"09.jpg", date:"2026-06-09", cap:""},
+  {file:"10.jpg", date:"2026-06-12", cap:""},
+  {file:"11.jpg", date:"2026-06-20", cap:""},
+  {file:"12.jpg", date:"2026-06-21", cap:""},
+  {file:"13.jpg", date:"2026-06-28", cap:""},
+  {file:"14.jpg", date:"2026-07-03", cap:""},
+  {file:"15.jpg", date:"2026-07-04", cap:""},
+  {file:"16.jpg", date:"2026-07-11", cap:""},
+  {file:"17.jpg", date:"2026-07-25", cap:""},
+  {file:"18.jpg", date:"2026-07-26", cap:""},
+  {file:"19.jpg", date:"2026-07-26", cap:""},
+  {file:"20.jpg", date:"2026-09-04", cap:""},
+  {file:"21.jpg", date:"2026-09-12", cap:""},
+  {file:"22.jpg", date:"2026-10-04", cap:""},
+  {file:"23.jpg", date:"2026-10-15", cap:""},
+  {file:"24.jpg", date:"2026-10-15", cap:""},
+  {file:"25.jpg", date:"2026-10-15", cap:""},
+  {file:"26.jpg", date:"2026-11-01", cap:""},
+  {file:"27.jpg", date:"2026-11-02", cap:""},
+  {file:"28.jpg", date:"2026-11-13", cap:""},
+  {file:"29.jpg", date:"2026-11-21", cap:""},
+  {file:"30.jpg", date:"2026-12-01", cap:""},
+  {file:"31.jpg", date:"2026-12-05", cap:""},
+];
+
+/* Fotos verticales (para reservar su espacio mientras cargan) */
+const VERTICALES = ["01.jpg","04.jpg","05.jpg","15.jpg","18.jpg","20.jpg","21.jpg","24.jpg","26.jpg","27.jpg","28.jpg","29.jpg","30.jpg","31.jpg"];
+
+const MESES =["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const fmt = d => { const [y,m,day] = d.split("-").map(Number); return `${day} de ${MESES[m-1]} de ${y}`; };
+
+/* Construir álbum agrupado por año */
+const album = document.getElementById("album");
+const years = [...new Set(PHOTOS.map(p => p.date.slice(0,4)))];
+years.forEach(y => {
+  const sec = document.createElement("section");
+  sec.className = "year";
+  sec.innerHTML = `<div class="year-label"><h3>${y}</h3></div><div class="grid"></div>`;
+  const grid = sec.querySelector(".grid");
+  PHOTOS.forEach((p, i) => {
+    if (!p.date.startsWith(y)) return;
+    const fig = document.createElement("figure");
+    fig.className = "polaroid";
+    fig.style.setProperty("--r", ((i * 37) % 7 - 3) * 0.6 + "deg");
+    const vertical = VERTICALES.includes(p.file);
+    fig.innerHTML = `<img src="img/thumb/${p.file}" width="${vertical ? 394 : 700}" height="${vertical ? 700 : 394}" loading="lazy" alt="${p.cap || fmt(p.date)}">
+      <figcaption>${p.cap ? `<div class="cap">${p.cap}</div>` : ""}<div class="date">${fmt(p.date)}</div></figcaption>`;
+    fig.addEventListener("click", () => openLb(i));
+    grid.appendChild(fig);
+  });
+  album.appendChild(sec);
+});
+
+/* Aparecer al hacer scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.12});
+document.querySelectorAll(".polaroid").forEach(el => io.observe(el));
+
+/* Portada */
+const env = document.getElementById("envelope");
+function openCover(){
+  env.classList.add("open");
+  playSong();
+  hearts(18);
+  setTimeout(() => { document.getElementById("cover").classList.add("gone"); document.body.classList.remove("locked"); }, 800);
+}
+env.addEventListener("click", openCover);
+env.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") openCover(); });
+
+/* Lightbox */
+const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"),
+      lbCap = lb.querySelector(".lb-cap .hand"), lbDate = lb.querySelector(".lb-cap small");
+let cur = 0;
+function show(i){
+  cur = (i + PHOTOS.length) % PHOTOS.length;
+  const p = PHOTOS[cur];
+  lbImg.src = `img/full/${p.file}`; lbImg.alt = p.cap || fmt(p.date);
+  lbCap.textContent = p.cap; lbDate.textContent = fmt(p.date);
+}
+function openLb(i){ show(i); lb.classList.add("show"); document.body.classList.add("locked"); }
+function closeLb(){ lb.classList.remove("show"); document.body.classList.remove("locked"); }
+lb.querySelector(".close").onclick = closeLb;
+lb.querySelector(".prev").onclick = e => { e.stopPropagation(); show(cur-1); };
+lb.querySelector(".next").onclick = e => { e.stopPropagation(); show(cur+1); };
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("show")) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "ArrowLeft") show(cur-1);
+  if (e.key === "ArrowRight") show(cur+1);
+});
+let tx = null;
+lb.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
+lb.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+/* Final */
+const d = new Date();
+document.getElementById("today").textContent = `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+document.getElementById("payBtn").addEventListener("click", function(){
+  document.getElementById("stamp").classList.add("on");
+  this.style.display = "none";
+  setTimeout(() => { document.getElementById("thanks").classList.add("on"); hearts(45); }, 450);
+});
+
+/* Música: empieza al abrir el sobre, con un fade-in suave */
+const song = document.getElementById("song"), musicBtn = document.getElementById("music");
+const VOLUMEN = 0.6;
+let songOk = true;
+song.addEventListener("error", () => { songOk = false; musicBtn.classList.remove("ready"); });
+function fadeTo(target, ms = 2000){
+  const start = song.volume, t0 = Date.now();
+  return new Promise(res => { const id = setInterval(() => {
+    const k = Math.min(1, (Date.now() - t0) / ms);
+    song.volume = start + (target - start) * k;
+    if (k >= 1){ clearInterval(id); res(); }
+  }, 50); });
+}
+function playSong(){
+  if (!songOk) return;
+  song.volume = 0;
+  song.play().then(() => { musicBtn.classList.add("ready","playing"); musicBtn.textContent = "♫"; fadeTo(VOLUMEN); })
+             .catch(() => { musicBtn.classList.add("ready"); musicBtn.textContent = "▶"; });
+}
+musicBtn.addEventListener("click", async () => {
+  if (song.paused){ playSong(); }
+  else { await fadeTo(0, 500); song.pause(); musicBtn.classList.remove("playing"); musicBtn.textContent = "▶"; }
+});
+
+/* Corazones */
+function hearts(n){
+  const set = ["♥","💖","💕","❤️","💗"];
+  for (let i = 0; i < n; i++){
+    setTimeout(() => {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = set[i % set.length];
+      h.style.left = Math.random()*100 + "vw";
+      h.style.fontSize = 16 + Math.random()*26 + "px";
+      h.style.setProperty("--rot", (Math.random()*80-40) + "deg");
+      h.style.animationDuration = 3 + Math.random()*3 + "s";
+      if (i % set.length === 0) h.style.color = "#c94f6d";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 6500);
+    }, i * 90);
+  }
+}
+</script>
+</body>
+</html>
